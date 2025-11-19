@@ -75,6 +75,31 @@ mi-bak process backup.bak -p mypassword      # 使用密码解压
 mi-bak process backup.bak -k                 # 保留临时文件
 ```
 
+### 批量处理目录
+
+在目录中批量处理备份文件（支持 `.bak` 和 `.ab`）：
+
+```bash
+mi-bak batch <输入目录> [输出目录] [选项]
+```
+
+选项：
+- `-p, --password <password>` - 备份文件密码（如果有）
+- `-r, --recursive` - 递归处理子目录中的备份文件
+- `-k, --keep-temp` - 保留临时文件（解密后的 `.ab` 文件和中间 TAR 文件）
+
+说明：
+- 自动识别 `.bak` 与 `.ab` 文件：`.bak` 会先解密再解压，`.ab` 直接解压。
+- 每个输入文件会在输出位置生成一个目录：`<文件名>_processed`。
+- 若未指定输出目录，则结果写回到输入文件所在目录。
+
+示例：
+```bash
+mi-bak batch ./backups                      # 扫描并处理 backups 目录下的 .bak/.ab
+mi-bak batch ./backups ./out -r            # 递归处理，统一输出到 ./out
+mi-bak batch ./backups -p mypassword -k    # 使用密码并保留临时文件
+```
+
 ## 注意事项
 
 - 此工具专为小米备份文件设计，可能不适用于其他类型的备份文件
