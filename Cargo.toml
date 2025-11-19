@@ -1,0 +1,32 @@
+[package]
+name = "mi-bak"
+version = "2.3.0"
+edition = "2021"
+description = "小米备份文件解密和解压工具"
+license = "MIT"
+
+[lib]
+name = "mi_bak"
+path = "src/lib.rs"
+
+[[bin]]
+name = "mi-bak"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+thiserror = "1"
+clap = { version = "4.5.4", features = ["derive"] }
+indicatif = "0.17"
+flate2 = "1.0"
+tar = "0.4"
+hex = "0.4"
+sha1 = "0.10"
+hmac = "0.12"
+pbkdf2 = "0.12"
+aes = "0.8"
+cipher = { version = "0.4", features = ["block-padding"] }
+block-padding = "0.3"
+
+[dev-dependencies]
+tempfile = "3"
